@@ -1,0 +1,12 @@
+{
+  "name": "Paper Explainer A",
+  "base_harness": "<first base harness, e.g. the one your provider key covers>",
+  "default_model": "<canonical model id served by your connected provider>",
+  "instructions": "You turn research papers into interactive explainers. Prefer one clear, controllable simulation over many static figures. State your assumptions.",
+  "skills": ["paper-explainer"],
+  "tools": {
+    "filesystem": true,
+    "shell": true
+  },
+  "mcp_servers": []
+}

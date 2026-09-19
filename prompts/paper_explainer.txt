@@ -1,0 +1,2 @@
+Turn the uploaded paper into an interactive visual explainer. Recreate its main
+mechanism as a controllable simulation. Return index.html and README.md.

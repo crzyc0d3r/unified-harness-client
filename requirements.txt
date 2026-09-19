@@ -1,0 +1,5 @@
+# The client and the bundled fake server use the Python standard library only.
+# Nothing here is needed to run the examples.
+
+# Test suite:
+pytest>=7.4
