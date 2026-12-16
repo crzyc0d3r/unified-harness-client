@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1305" height="1109" viewBox="0 0 1305 1109" role="img" aria-labelledby="title description">
+  <title id="title">Unified Harness Protocol client · Architecture and data flow</title>
+  <desc id="description">Product code → UHPClient uhp/client.py. UHPClient uhp/client.py → Transport uhp/transport.py. UHPClient uhp/client.py → SSE reader + sequence check uhp/sse.py. UHPClient uhp/client.py → Error envelope → exceptions uhp/errors.py. UHPClient uhp/client.py → Typed response views uhp/models.py. Gateway POST /v1/responses → Runner per-session workspace. Transport uhp/transport.py → Gateway POST /v1/responses (HTTPS + Bearer token). Runner per-session workspace → harness A base + model + skills (metadata.harness_id). Runner per-session workspace → harness B base + model + skills (metadata.harness_id). Transport uhp/transport.py → FakeUHPServer mockserver/fake_uhp.py (tests &amp; --mock).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-stop" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m17 17 14 14m0-14L17 31"/></g>
+  </defs>
+  <rect x="1" y="1" width="1303" height="1107" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="37.55" y="297.99" width="314" height="750.51" rx="17"/>
+    <rect class="panel" x="736.55" y="526" width="314.05" height="304" rx="17"/>
+    <rect class="panel" x="653.55" y="890.5" width="587.05" height="158" rx="17"/>
+    <rect class="panel" x="27.55" y="8" width="232" height="272.99" rx="17"/>
+    <g class="gray"><path d="M143.55,138.2 C143.55,148.26 143.55,159.54 143.55,170.5" class="edge-bg"/><path d="M143.55,138.2 C143.55,148.26 143.55,159.54 143.55,170.5" class="edge"/><polygon class="arrow" points="147.16,170.34 143.55,180.64 139.95,170.34"/></g>
+    <g class="gray"><path d="M159.85,261.1 C170.84,286.1 185.46,319.38 197.48,346.75" class="edge-bg"/><path d="M159.85,261.1 C170.84,286.1 185.46,319.38 197.48,346.75" class="edge"/><polygon class="arrow" points="200.72,345.16 201.56,356.04 194.12,348.06"/></g>
+    <g class="gray"><path d="M112.73,261.38 C105.31,272.5 98.42,285.16 94.55,297.99 76.87,356.72 79.77,376.47 94.55,436 105.96,481.96 130.83,529.05 152.92,564.73" class="edge-bg"/><path d="M112.73,261.38 C105.31,272.5 98.42,285.16 94.55,297.99 76.87,356.72 79.77,376.47 94.55,436 105.96,481.96 130.83,529.05 152.92,564.73" class="edge"/><polygon class="arrow" points="155.72,562.42 158.17,573.05 149.62,566.27"/></g>
+    <g class="gray"><path d="M101.81,261.46 C92.05,272.31 82.72,284.81 76.55,297.99 5.19,450.51 -36.46,527.88 44.55,675.5 52.5,689.98 63.68,702.58 76.39,713.45" class="edge-bg"/><path d="M101.81,261.46 C92.05,272.31 82.72,284.81 76.55,297.99 5.19,450.51 -36.46,527.88 44.55,675.5 52.5,689.98 63.68,702.58 76.39,713.45" class="edge"/><polygon class="arrow" points="78.49,710.51 84.31,719.74 74,716.16"/></g>
+    <g class="gray"><path d="M239.33,233.72 C399.07,252.64 702.55,301.18 702.55,396.99 702.55,396.99 702.55,396.99 702.55,773 702.55,852.1 491.47,919.18 341.43,956.87" class="edge-bg"/><path d="M239.33,233.72 C399.07,252.64 702.55,301.18 702.55,396.99 702.55,396.99 702.55,396.99 702.55,773 702.55,852.1 491.47,919.18 341.43,956.87" class="edge"/><polygon class="arrow" points="342.71,960.27 331.84,959.26 340.97,953.27"/></g>
+    <g class="gray"><path d="M888.37,664.46 C889.19,681.29 890.17,701.42 891.05,719.63" class="edge-bg"/><path d="M888.37,664.46 C889.19,681.29 890.17,701.42 891.05,719.63" class="edge"/><polygon class="arrow" points="894.65,719.33 891.55,729.8 887.45,719.68"/></g>
+    <g class="gray"><path d="M332.02,418.81 C383.81,429 445.8,442.72 500.55,459 579.98,482.61 598.3,493.55 674.55,526 715.35,543.35 759.91,563.91 797.59,581.78" class="edge-bg"/><path d="M332.02,418.81 C383.81,429 445.8,442.72 500.55,459 579.98,482.61 598.3,493.55 674.55,526 715.35,543.35 759.91,563.91 797.59,581.78" class="edge"/><polygon class="arrow" points="798.79,578.36 806.54,586.04 795.69,584.87"/></g>
+    <g class="gray"><path d="M999.56,810.5 C1015.52,819.7 1030.61,830.93 1042.55,844.5 1065.53,870.62 1077.57,908.06 1083.84,938.35" class="edge-bg"/><path d="M999.56,810.5 C1015.52,819.7 1030.61,830.93 1042.55,844.5 1065.53,870.62 1077.57,908.06 1083.84,938.35" class="edge"/><polygon class="arrow" points="1087.34,937.48 1085.68,948.26 1080.25,938.8"/></g>
+    <g class="gray"><path d="M870.22,810.5 C864.04,821.25 857.66,833.15 852.55,844.5 838.81,875 826.73,910.57 818.01,938.85" class="edge-bg"/><path d="M870.22,810.5 C864.04,821.25 857.66,833.15 852.55,844.5 838.81,875 826.73,910.57 818.01,938.85" class="edge"/><polygon class="arrow" points="821.57,939.51 815.14,948.32 814.67,937.42"/></g>
+    <g class="violet"><path d="M259.07,436.44 C285.34,460.67 321.05,492.36 354.55,518 382.78,539.59 415.23,561.55 443.65,579.91" class="edge-bg"/><path d="M259.07,436.44 C285.34,460.67 321.05,492.36 354.55,518 382.78,539.59 415.23,561.55 443.65,579.91" class="edge dash"/><polygon class="arrow" points="445.51,576.82 452.24,585.42 441.62,582.89"/></g>
+    <rect fill="var(--cluster)" x="60.05" y="12" width="167" height="34" rx="8"/><text x="143.55" y="34.6" class="head">Your application</text>
+    <rect fill="var(--cluster)" x="133.05" y="301.99" width="123" height="34" rx="8"/><text x="194.55" y="324.59" class="head">This library</text>
+    <rect fill="var(--cluster)" x="831.55" y="530" width="124" height="34" rx="8"/><text x="893.55" y="552.6" class="head">UHP server</text>
+    <rect fill="var(--cluster)" x="842.55" y="894.5" width="209" height="34" rx="8"/><text x="947.05" y="917.1" class="head">Configured harnesses</text>
+    <g class="ink"><rect class="node" x="47.55" y="69.99" width="192" height="68" rx="14"/><circle class="well" cx="78.55" cy="103.99" r="20"/><use xlink:href="#i-doc" transform="translate(65.35,90.79) scale(.55)"/><text x="164.55" y="109.99" class="main">Product code</text></g>
+    <g class="blue"><rect class="node" x="48.05" y="184.99" width="191" height="76" rx="14"/><circle class="well" cx="79.05" cy="222.99" r="20"/><use xlink:href="#i-send" transform="translate(65.85,209.79) scale(.55)"/><text x="164.55" y="217.49" class="main">UHPClient</text><text x="164.55" y="240.49" class="sub">uhp/client.py</text></g>
+    <g class="blue"><rect class="node" x="107.55" y="359.99" width="224" height="76" rx="14"/><circle class="well" cx="138.55" cy="397.99" r="20"/><use xlink:href="#i-send" transform="translate(125.35,384.79) scale(.55)"/><text x="240.55" y="392.49" class="main">Transport</text><text x="240.55" y="415.49" class="sub">uhp/transport.py</text></g>
+    <g class="blue"><rect class="node" x="58.05" y="576.5" width="273" height="99" rx="14"/><circle class="well" cx="89.05" cy="626" r="20"/><use xlink:href="#i-code" transform="translate(75.85,612.8) scale(.55)"/><text x="215.55" y="609" class="main">SSE reader + sequence</text><text x="215.55" y="632" class="main">check</text><text x="215.55" y="655" class="sub">uhp/sse.py</text></g>
+    <g class="red"><rect class="node" x="82.05" y="722.5" width="225" height="99" rx="14"/><circle class="well" cx="113.05" cy="772" r="20"/><use xlink:href="#i-stop" transform="translate(99.85,758.8) scale(.55)"/><text x="215.55" y="755" class="main">Error envelope →</text><text x="215.55" y="778" class="main">exceptions</text><text x="215.55" y="801" class="sub">uhp/errors.py</text></g>
+    <g class="blue"><rect class="node" x="61.55" y="952.5" width="266" height="76" rx="14"/><circle class="well" cx="92.55" cy="990.5" r="20"/><use xlink:href="#i-code" transform="translate(79.35,977.3) scale(.55)"/><text x="215.55" y="985" class="main">Typed response views</text><text x="215.55" y="1008" class="sub">uhp/models.py</text></g>
+    <g class="blue"><rect class="node" x="762.55" y="588" width="248" height="76" rx="14"/><circle class="well" cx="793.55" cy="626" r="20"/><use xlink:href="#i-send" transform="translate(780.35,612.8) scale(.55)"/><text x="907.55" y="620.5" class="main">Gateway</text><text x="907.55" y="643.5" class="sub">POST /v1/responses</text></g>
+    <g class="blue"><rect class="node" x="757.05" y="734" width="273" height="76" rx="14"/><circle class="well" cx="788.05" cy="772" r="20"/><use xlink:href="#i-file" transform="translate(774.85,758.8) scale(.55)"/><text x="914.55" y="766.5" class="main">Runner</text><text x="914.55" y="789.5" class="sub">per-session workspace</text></g>
+    <g class="violet"><rect class="node" x="960.6" y="952.5" width="260" height="76" rx="14"/><circle class="well" cx="991.6" cy="990.5" r="20"/><use xlink:href="#i-chip" transform="translate(978.4,977.3) scale(.55)"/><text x="1111.6" y="985" class="main">harness A</text><text x="1111.6" y="1008" class="sub">base + model + skills</text></g>
+    <g class="violet"><rect class="node" x="673.55" y="952.5" width="260" height="76" rx="14"/><circle class="well" cx="704.55" cy="990.5" r="20"/><use xlink:href="#i-chip" transform="translate(691.35,977.3) scale(.55)"/><text x="824.55" y="985" class="main">harness B</text><text x="824.55" y="1008" class="sub">base + model + skills</text></g>
+    <g class="blue"><rect class="node" x="372.05" y="588" width="289" height="76" rx="14"/><circle class="well" cx="403.05" cy="626" r="20"/><use xlink:href="#i-code" transform="translate(389.85,612.8) scale(.55)"/><text x="537.55" y="620.5" class="main">FakeUHPServer</text><text x="537.55" y="643.5" class="sub">mockserver/fake_uhp.py</text></g>
+    <g class="gray"><rect class="pill" x="657.29" y="463" width="144" height="51" rx="10"/><text x="729.29" y="483.6" class="badge">HTTPS + Bearer</text><text x="729.29" y="504.6" class="badge">token</text></g>
+    <g class="gray"><rect class="pill" x="1068.8" y="848.5" width="180" height="30" rx="10"/><text x="1158.8" y="869.1" class="badge">metadata.harness_id</text></g>
+    <g class="gray"><rect class="pill" x="856.55" y="848.5" width="180" height="30" rx="10"/><text x="946.55" y="869.1" class="badge">metadata.harness_id</text></g>
+    <g class="violet"><rect class="pill" x="358.55" y="473.5" width="136" height="30" rx="10"/><text x="426.55" y="494.1" class="badge">tests &amp; --mock</text></g>
+  </g>
+</svg>

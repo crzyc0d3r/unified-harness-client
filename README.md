@@ -1,4 +1,4 @@
-# unified-harness-client
+# Unified Harness Protocol client
 
 A small, dependency-free Python client for the **Unified Harness Protocol (UHP)** — the HTTP
 contract between an application and an agent-harness server — plus a fake UHP server so every
@@ -51,69 +51,11 @@ A product usually wants both. In a UHP request, `model` selects the first and
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph app["Your application"]
-        code["Product code"]
-        client["UHPClient<br/><i>uhp/client.py</i>"]
-        code --> client
-    end
-
-    subgraph lib["This library"]
-        transport["Transport<br/><i>uhp/transport.py</i>"]
-        sse["SSE reader + sequence check<br/><i>uhp/sse.py</i>"]
-        errors["Error envelope &rarr; exceptions<br/><i>uhp/errors.py</i>"]
-        models["Typed response views<br/><i>uhp/models.py</i>"]
-    end
-
-    client --> transport
-    client --> sse
-    client --> errors
-    client --> models
-
-    subgraph server["UHP server"]
-        gateway["Gateway<br/>POST /v1/responses"]
-        runner["Runner<br/>per-session workspace"]
-        gateway --> runner
-    end
-
-    transport -->|"HTTPS + Bearer token"| gateway
-
-    subgraph harnesses["Configured harnesses"]
-        hA["harness A<br/>base + model + skills"]
-        hB["harness B<br/>base + model + skills"]
-    end
-
-    runner -->|"metadata.harness_id"| hA
-    runner -->|"metadata.harness_id"| hB
-
-    fake["FakeUHPServer<br/><i>mockserver/fake_uhp.py</i>"]
-    transport -.->|"tests &amp; --mock"| fake
-
-    style fake stroke-dasharray: 4 4
-```
+![Unified Harness Protocol client · Architecture and data flow](docs/architecture.svg)
 
 ### The shape of one task
 
-```mermaid
-sequenceDiagram
-    participant App as Application
-    participant Srv as UHP server
-    participant H as Selected harness
-
-    App->>Srv: POST /v1/responses<br/>input, model, metadata.harness_id, stream
-    Srv->>H: start in a session workspace
-    Srv-->>App: response.created (sequence 0)
-    loop while working
-        H-->>Srv: text, tool calls, files
-        Srv-->>App: SSE events, sequence n+1
-    end
-    Srv-->>App: response.completed / incomplete / failed
-    App->>Srv: GET /v1/responses/{id}
-    Note over App,Srv: the stored response is the source of truth;<br/>the stream is an optimisation
-    App->>Srv: POST /v1/responses (previous_response_id)
-    Note over Srv,H: same session, same workspace,<br/>same configured harness
-```
+![An application creates a streaming response and continues a session in the selected harness.](docs/sequence.svg)
 
 ---
 
@@ -204,7 +146,7 @@ python examples/compare_harnesses.py --harnesses <id-a> <id-b> --file paper.pdf
 ### Tests
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python -m pytest tests/ -q
 ```
 
