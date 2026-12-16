@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="964" height="918" viewBox="0 0 964 918" role="img" aria-labelledby="title description">
+  <title id="title">An application creates a streaming response and continues a session in the selected harness.</title>
+  <desc id="description">Application → UHP server — POST /v1/responses input, model, metadata.harness_id, stream. UHP server → Selected harness — start in a session workspace. UHP server → Application — response.created (sequence 0). Repeat · while working. Selected harness → UHP server — text, tool calls, files. UHP server → Application — SSE events, sequence n+1. UHP server → Application — response.completed / incomplete / failed. Application → UHP server — GET /v1/responses/{id}. the stored response is the source of truth; the stream is an optimisation. Application → UHP server — POST /v1/responses (previous_response_id). same session, same workspace, same configured harness.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <rect x="1" y="1" width="962" height="916" rx="22" class="page"/>
+  <path class="edge dash" d="M172,79V896" style="color:var(--border)"/>
+  <path class="edge dash" d="M482,79V896" style="color:var(--border)"/>
+  <path class="edge dash" d="M792,79V896" style="color:var(--border)"/>
+  <g class="ink"><rect class="node" x="25" y="22" width="294" height="57" rx="13"/><text x="172" y="56.5" class="main">Application</text></g>
+  <g class="ink"><rect class="node" x="335" y="22" width="294" height="57" rx="13"/><text x="482" y="56.5" class="main">UHP server</text></g>
+  <g class="ink"><rect class="node" x="645" y="22" width="294" height="57" rx="13"/><text x="792" y="56.5" class="main">Selected harness</text></g>
+  <g class="blue"><rect fill="var(--bg)" x="174.5" y="103" width="305" height="71" rx="8"/><text x="327" y="123.1" class="badge">POST /v1/responses</text><text x="327" y="144.1" class="badge">input, model, metadata.harness_id,</text><text x="327" y="165.1" class="badge">stream</text><path class="edge" d="M172,180H473"/><circle cx="172" cy="180" r="4.1" fill="currentColor"/><path class="arrow" d="M471,175v10l11 -5Z"/></g>
+  <g class="blue"><rect fill="var(--bg)" x="514" y="207" width="246" height="29" rx="8"/><text x="637" y="227.1" class="badge">start in a session workspace</text><path class="edge" d="M482,242H783"/><circle cx="482" cy="242" r="4.1" fill="currentColor"/><path class="arrow" d="M781,237v10l11 -5Z"/></g>
+  <g class="green"><rect fill="var(--bg)" x="193.5" y="269" width="267" height="29" rx="8"/><text x="327" y="289.1" class="badge">response.created (sequence 0)</text><path class="edge dash" d="M482,304H181"/><circle cx="482" cy="304" r="4.1" fill="currentColor"/><path class="arrow" d="M183,299v10l-11 -5Z"/></g>
+  <g class="violet"><rect class="node" x="37" y="331" width="890" height="43" rx="12"/><text x="482" y="358.1" class="badge">Repeat · while working</text></g>
+  <g class="green"><rect fill="var(--bg)" x="549" y="393" width="176" height="29" rx="8"/><text x="637" y="413.1" class="badge">text, tool calls, files</text><path class="edge dash" d="M792,428H491"/><circle cx="792" cy="428" r="4.1" fill="currentColor"/><path class="arrow" d="M493,423v10l-11 -5Z"/></g>
+  <g class="green"><rect fill="var(--bg)" x="213" y="455" width="228" height="29" rx="8"/><text x="327" y="475.1" class="badge">SSE events, sequence n+1</text><path class="edge dash" d="M482,490H181"/><circle cx="482" cy="490" r="4.1" fill="currentColor"/><path class="arrow" d="M183,485v10l-11 -5Z"/></g>
+  <g class="green"><rect fill="var(--bg)" x="149" y="529" width="356" height="29" rx="8"/><text x="327" y="549.1" class="badge">response.completed / incomplete / failed</text><path class="edge dash" d="M482,564H181"/><circle cx="482" cy="564" r="4.1" fill="currentColor"/><path class="arrow" d="M183,559v10l-11 -5Z"/></g>
+  <g class="blue"><rect fill="var(--bg)" x="225" y="591" width="204" height="29" rx="8"/><text x="327" y="611.1" class="badge">GET /v1/responses/{id}</text><path class="edge" d="M172,626H473"/><circle cx="172" cy="626" r="4.1" fill="currentColor"/><path class="arrow" d="M471,621v10l11 -5Z"/></g>
+  <g class="violet"><rect class="node" x="37" y="653" width="890" height="66" rx="12"/><text x="482" y="680.1" class="badge">the stored response is the source of truth;</text><text x="482" y="703.1" class="badge">the stream is an optimisation</text></g>
+  <g class="blue"><rect fill="var(--bg)" x="224" y="738" width="206" height="50" rx="8"/><text x="327" y="758.1" class="badge">POST /v1/responses</text><text x="327" y="779.1" class="badge">(previous_response_id)</text><path class="edge" d="M172,794H473"/><circle cx="172" cy="794" r="4.1" fill="currentColor"/><path class="arrow" d="M471,789v10l11 -5Z"/></g>
+  <g class="violet"><rect class="node" x="37" y="821" width="890" height="66" rx="12"/><text x="482" y="848.1" class="badge">same session, same workspace,</text><text x="482" y="871.1" class="badge">same configured harness</text></g>
+</svg>
